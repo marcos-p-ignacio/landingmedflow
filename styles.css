@@ -377,6 +377,84 @@ button {
   min-width: 0;
 }
 
+.product-showcase {
+  position: relative;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 58px 34px 88px;
+  border: 1px solid rgba(162, 213, 236, 0.78);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(13, 181, 232, 0.18), transparent 30%),
+    radial-gradient(circle at 88% 76%, rgba(18, 63, 200, 0.14), transparent 32%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(232, 246, 252, 0.9));
+  box-shadow: 0 24px 70px rgba(6, 19, 58, 0.12);
+}
+
+.product-caption {
+  position: absolute;
+  top: 19px;
+  left: 34px;
+  right: 34px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--navy);
+  font-size: 0.82rem;
+}
+
+.product-caption > span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #12b76a;
+  box-shadow: 0 0 0 4px rgba(18, 183, 106, 0.13);
+}
+
+.product-screen {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid rgba(172, 207, 216, 0.88);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 54px rgba(6, 19, 58, 0.16);
+}
+
+.product-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-screen-main {
+  width: 88%;
+}
+
+.product-screen-detail {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  width: 62%;
+  border-color: rgba(13, 181, 232, 0.46);
+  box-shadow: 0 24px 60px rgba(6, 19, 58, 0.24);
+}
+
+.screen-label {
+  padding: 10px 14px;
+  color: #fff;
+  background: linear-gradient(90deg, #06133a, #0a3986);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .dashboard {
   display: grid;
   grid-template-columns: 138px minmax(0, 1fr);
@@ -1471,10 +1549,39 @@ body.modal-open {
   .hero-visual {
     order: 2;
     width: 100%;
-    height: 210px;
-    overflow: hidden;
+    height: auto;
+    overflow: visible;
     padding: 0;
     border-radius: 14px;
+  }
+
+  .product-showcase {
+    display: grid;
+    gap: 12px;
+    padding: 52px 10px 10px;
+    border-radius: 16px;
+  }
+
+  .product-caption {
+    top: 17px;
+    left: 18px;
+    right: 18px;
+  }
+
+  .product-caption > span:last-child {
+    display: none;
+  }
+
+  .product-screen-main,
+  .product-screen-detail {
+    position: static;
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .screen-label {
+    padding: 8px 10px;
+    font-size: 0.68rem;
   }
 
   .signal-strip {
