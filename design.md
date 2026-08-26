@@ -72,3 +72,13 @@ A landing apresenta a AutiVis Health a gestores hospitalares e, secundariamente,
 - Os três mockups atuais são material demonstrativo em avaliação.
 - A inclusão do Grupo Santa Joana ou de qualquer outro parceiro não está aprovada.
 - Nenhuma alteração visual feita nos mockups implica mudança já realizada no produto real.
+
+## Qualidade técnica da landing
+
+- O modal deve manter o foco de teclado dentro do diálogo, fechar com `Escape` e devolver o foco ao botão que o abriu.
+- O menu móvel deve expor seu estado com `aria-expanded` e fechar ao selecionar um link, clicar fora ou pressionar `Escape`.
+- A página deve manter favicon, Open Graph e Twitter Card apontando apenas para ativos públicos e anonimizados.
+- O formulário aceita somente JSON, limita o corpo a 8 KB e aplica limites específicos a cada campo.
+- A proteção antispam combina honeypot, tempo mínimo de preenchimento e até cinco tentativas por IP em dez minutos por instância ativa.
+- Logs técnicos não devem conter nomes, contatos, corpo da requisição ou respostas completas do provedor de e-mail.
+- Headers de segurança devem ser equivalentes no servidor local e na Vercel, incluindo CSP, `nosniff`, política de referência, bloqueio de frames e política de permissões.

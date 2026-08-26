@@ -7,6 +7,14 @@ const root = __dirname;
 const port = Number(process.env.PORT || 5173);
 const host = "127.0.0.1";
 
+const securityHeaders = {
+  "Content-Security-Policy": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+};
+
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -19,6 +27,7 @@ const types = {
 };
 
 const server = http.createServer((request, response) => {
+  Object.entries(securityHeaders).forEach(([name, value]) => response.setHeader(name, value));
   const url = new URL(request.url, `http://${host}:${port}`);
   const pathname = decodeURIComponent(url.pathname);
 
@@ -27,9 +36,16 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  const filePath = path.normalize(path.join(root, pathname === "/" ? "index.html" : pathname));
+  if (!["GET", "HEAD"].includes(request.method)) {
+    response.writeHead(405, { Allow: "GET, HEAD" });
+    response.end("Method not allowed");
+    return;
+  }
 
-  if (!filePath.startsWith(root)) {
+  const relativePath = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+  const filePath = path.resolve(root, relativePath);
+
+  if (filePath !== root && !filePath.startsWith(`${root}${path.sep}`)) {
     response.writeHead(403);
     response.end("Forbidden");
     return;
@@ -46,10 +62,10 @@ const server = http.createServer((request, response) => {
       "Content-Type": types[path.extname(filePath).toLowerCase()] || "application/octet-stream",
       "Cache-Control": "no-store",
     });
-    response.end(content);
+    response.end(request.method === "HEAD" ? undefined : content);
   });
 });
 
 server.listen(port, host, () => {
-  console.log(`MedFlow landing running at http://${host}:${port}`);
+  console.log(`AutiVis landing running at http://${host}:${port}`);
 });

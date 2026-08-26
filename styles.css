@@ -74,3 +74,51 @@
 .carousel figure img{width:112%;aspect-ratio:2/1;object-fit:cover;object-position:left top;background:var(--paper)}
 @media(max-width:560px){.product img{aspect-ratio:1.45/1;object-position:20% top}.carousel figure img{width:145%;aspect-ratio:1.65/1;object-position:left top}}
 .inline-shot{background-image:url('assets/product-screenshots/dashboard-demo-v2.png')}
+
+:where(a,button,input):focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.light:focus-visible,.ghost:focus-visible{outline-color:white}
+
+@media(max-width:560px){
+  .hero{padding-top:112px}
+  .hero .eyebrow{max-width:300px;margin:0 auto 16px;font-size:.64rem;line-height:1.45}
+  .hero h1{font-size:clamp(2.38rem,10.4vw,2.62rem);line-height:.96;letter-spacing:-.052em}
+  .hero .lead{margin-top:20px;font-size:.95rem;line-height:1.55}
+  .hero .actions{margin-top:26px}
+  .hero-capabilities{margin-top:18px}
+  .hero .product{margin-top:36px}
+  .chapter{padding:64px 0}
+  .challenge{padding:56px 0}
+  .challenge-grid{gap:28px;padding:38px 0}
+  .challenge h2,.heading h2,.security h2{font-size:clamp(2.15rem,10vw,2.45rem)}
+  .heading{margin-bottom:30px}
+  .card{min-height:238px;padding:25px}
+  .main-card{min-height:485px}
+  .main-card img{margin-top:30px}
+  .process-copy{margin-bottom:28px}
+  .process-copy h2{font-size:clamp(2.15rem,10vw,2.45rem)}
+  .steps{gap:9px}
+  .steps article{min-height:190px!important;padding:24px!important}
+  .steps article:before{left:24px;right:24px}
+  .steps article:after{right:20px;top:18px}
+  .steps h3{margin:38px 0 12px}
+  .steps p{font-size:.9rem}
+  .evidence .heading{margin-bottom:28px}
+  .slide-copy{padding:28px}
+  .controls{margin-top:30px}
+  .carousel figure{padding:28px 0 28px 22px}
+  .security-grid{gap:34px}
+  .security-list article{padding:20px 0}
+  .cta{padding:76px 0}
+  .cta h2{font-size:clamp(2.55rem,12vw,3.2rem);margin-bottom:30px}
+  .panel>*{min-width:0}
+  .panel form{padding:28px;overflow-x:hidden}
+  .panel form h2{font-size:clamp(1.68rem,8.8vw,1.95rem);line-height:1.04}
+  .panel label,.panel input{min-width:0}
+  .close{color:white;z-index:2}
+  footer{padding:52px 0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
