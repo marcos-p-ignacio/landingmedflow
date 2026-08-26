@@ -1,1 +1,3 @@
 .vercel
+product-screenshots/incoming/*
+!product-screenshots/incoming/.gitkeep

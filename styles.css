@@ -70,3 +70,7 @@
 .hero-capabilities span{padding:10px 14px;border:1px solid #8fcdea66;border-radius:8px;background:#ffffff0d;color:#d9edf7;font-size:.72rem;font-weight:600;line-height:1.2}
 .hero .product{margin-top:42px}
 @media(max-width:760px){.hero-capabilities{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7px}.hero-capabilities span{padding:9px 8px;text-align:center;font-size:.65rem}}
+.product img{aspect-ratio:2/1;object-fit:cover;object-position:center top;background:var(--paper)}
+.carousel figure img{width:112%;aspect-ratio:2/1;object-fit:cover;object-position:left top;background:var(--paper)}
+@media(max-width:560px){.product img{aspect-ratio:1.45/1;object-position:20% top}.carousel figure img{width:145%;aspect-ratio:1.65/1;object-position:left top}}
+.inline-shot{background-image:url('assets/product-screenshots/dashboard-demo-v2.png')}
