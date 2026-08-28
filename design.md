@@ -82,3 +82,14 @@ A landing apresenta a AutiVis Health a gestores hospitalares e, secundariamente,
 - A proteção antispam combina honeypot, tempo mínimo de preenchimento e até cinco tentativas por IP em dez minutos por instância ativa.
 - Logs técnicos não devem conter nomes, contatos, corpo da requisição ou respostas completas do provedor de e-mail.
 - Headers de segurança devem ser equivalentes no servidor local e na Vercel, incluindo CSP, `nosniff`, política de referência, bloqueio de frames e política de permissões.
+
+## Analytics — versão de 28/08/2026
+
+- Ajuste solicitado por Marcos: aviso discreto, texto curto, largura reduzida e sombra suave; botões claros de igual destaque, com área de toque mínima de 44 px. Título preservado para leitores de tela. Consentimento e recusa mantidos, sem mudar o comportamento da coleta.
+
+- Fluxo GA4 `G-GCS8P12TYV`, fornecido por Marcos. Implementação e pendências em `analytics.md`.
+- Consentimento prévio; aceitar/recusar com igual destaque e revisão pelo rodapé. Formulário independente da escolha.
+- Nenhum dado digitado nos eventos personalizados. Não ativar GA ou Clarity em localhost, IPs ou previews Vercel.
+- Somente confirmação positiva da API para contar lead; cliques, tentativas e respostas antispam não são leads.
+- Clarity `y9leiwpx6f`: mapas de calor e reprodução da navegação após consentimento v2 (o aceite antigo de GA não é reutilizado). Modal, formulário e retorno mascarados explicitamente. Sinal de publicidade negado. Guardas de URL/referrer limitam a cobertura; ver `analytics.md`.
+- Marcos autorizou revisão e commit/push no `main` se aprovado tecnicamente. Confirmou medição otimizada desativada no GA4, conexão Clarity–GA4, Masking Strict e Cookies Off. Essas configurações foram informadas pelo usuário; recebimento de eventos e mascaramento em gravações reais ainda dependem de verificação pós-publicação. Checklist em `analytics.md`.

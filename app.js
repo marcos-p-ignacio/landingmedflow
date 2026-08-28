@@ -4,9 +4,18 @@ const modal = document.querySelector("[data-modal]");
 const panel = modal?.querySelector(".panel");
 const form = document.querySelector("[data-form]");
 const status = document.querySelector("[data-status]");
-const pageRegions = [document.querySelector("header"), document.querySelector("main"), document.querySelector("footer")].filter(Boolean);
+const pageRegions = [document.querySelector("header"), document.querySelector("main"), document.querySelector("footer"), document.querySelector('[data-consent-banner]')].filter(Boolean);
 const focusableSelector = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 let previousFocus;
+let ctaLocation = 'hero';
+let formStarted = false;
+let formSent = false;
+function measure(name, params) {
+  try { window.AutivisAnalytics?.track(name, params); } catch (_) { /* Analytics never blocks the form. */ }
+}
+document.querySelectorAll('[data-measure-link]').forEach((link) => {
+  link.addEventListener('click', () => measure('navigation_click', { link_id: link.getAttribute('data-measure-link') }));
+});
 
 function setMenu(open) {
   nav?.classList.toggle("open", open);
@@ -23,7 +32,12 @@ window.addEventListener("resize", () => {
   if (window.innerWidth > 900) setMenu(false);
 });
 
-function openModal() {
+function openModal(event) {
+  ctaLocation = event.currentTarget.getAttribute('data-cta-location');
+  formStarted = false;
+  formSent = false;
+  measure('cta_click', { cta_location: ctaLocation });
+  measure('demo_open', { cta_location: ctaLocation });
   previousFocus = document.activeElement;
   modal.hidden = false;
   modal.setAttribute("aria-hidden", "false");
@@ -37,6 +51,7 @@ function openModal() {
 }
 
 function closeModal() {
+  measure('demo_close', { cta_location: ctaLocation, form_state: formSent ? 'sent' : formStarted ? 'started' : 'untouched' });
   modal.hidden = true;
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("lock");
@@ -77,10 +92,20 @@ document.addEventListener("keydown", (event) => {
   trapModalFocus(event);
 });
 
+form?.addEventListener('input', (event) => {
+  if (formStarted || !['nome', 'empresa', 'cargo', 'email', 'whatsapp'].includes(event.target.name)) return;
+  formStarted = true;
+  measure('demo_start', { cta_location: ctaLocation });
+});
+
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = form.querySelector("[type=submit]");
+  if (button.disabled) return;
   button.disabled = true;
+  const submittedLocation = ctaLocation;
+  let errorType = 'network';
+  measure('demo_submit', { cta_location: submittedLocation });
   status.textContent = "Enviando...";
   try {
     const payload = Object.fromEntries(new FormData(form).entries());
@@ -90,10 +115,18 @@ form?.addEventListener("submit", async (event) => {
       body: JSON.stringify(payload),
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || "Não foi possível enviar agora.");
+    if (!response.ok || data.ok !== true) {
+      errorType = response.status === 429 ? 'rate_limit' : response.status >= 400 && response.status < 500 ? 'validation' : 'server';
+      throw new Error(data.error || "Não foi possível enviar agora.");
+    }
+    if (data.lead_recorded === true) measure('generate_lead', { cta_location: submittedLocation });
+    formSent = true;
     status.textContent = "Solicitação enviada. Nossa equipe entrará em contato.";
     form.reset();
+    form.elements.form_started_at.value = String(Date.now());
+    formStarted = false;
   } catch (error) {
+    measure('demo_error', { cta_location: submittedLocation, error_type: errorType });
     status.textContent = error.message;
   } finally {
     button.disabled = false;
@@ -116,6 +149,7 @@ const carousel = {
 
 function renderSlide(direction) {
   slideIndex = (slideIndex + slides.length) % slides.length;
+  measure('product_slide', { slide_id: ['dashboard', 'requests', 'analysis'][slideIndex], direction: direction > 0 ? 'next' : 'previous' });
   const slide = slides[slideIndex];
   const animated = [carousel.kicker, carousel.title, carousel.text, carousel.image];
   const update = () => {

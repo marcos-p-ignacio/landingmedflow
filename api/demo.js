@@ -168,7 +168,7 @@ module.exports = async (request, response) => {
       console.error("demo_email_provider_failure", { status: resendResponse.status });
       return json(response, 502, { error: "Não foi possível enviar sua solicitação agora. Tente novamente em alguns minutos." });
     }
-    return json(response, 200, { ok: true });
+    return json(response, 200, { ok: true, lead_recorded: true });
   } catch (error) {
     if (error?.code === "PAYLOAD_TOO_LARGE") return json(response, 413, { error: "Conteúdo enviado acima do limite permitido." });
     console.error("demo_request_failure", { name: error?.name || "Error" });
