@@ -135,9 +135,9 @@ form?.addEventListener("submit", async (event) => {
 
 // Product screens (tabs)
 const shots = [
-  { id: "dashboard", src: "/assets/product-screenshots/dashboard-demo-v2.png", alt: "Dashboard demonstrativo da AutiVis com solicitações por status", t: "O volume e os gargalos ficam visíveis.", cap: "Acompanhe o fluxo das solicitações, a distribuição por status e os pontos que precisam de ação." },
-  { id: "requests", src: "/assets/product-screenshots/solicitacoes-demo-v2.png", alt: "Lista demonstrativa de solicitações na AutiVis", t: "Cada pedido mantém contexto e continuidade.", cap: "A equipe acompanha status, pendências e responsáveis em uma visão única, sem perder o histórico." },
-  { id: "analysis", src: "/assets/product-screenshots/analise-ia-demo-v2.png", alt: "Análise demonstrativa estruturada por IA na AutiVis", t: "A informação chega organizada para revisão.", cap: "Documentos e pontos de atenção são estruturados para apoiar a conferência e preservar a decisão humana." },
+  { id: "dashboard", src: "/assets/product-screenshots/dashboard-demo-v3.png", alt: "Dashboard demonstrativo da AutiVis com solicitações por status", t: "O volume e os gargalos ficam visíveis.", cap: "Acompanhe o fluxo das solicitações, a distribuição por status e os pontos que precisam de ação." },
+  { id: "requests", src: "/assets/product-screenshots/solicitacoes-demo-v3.png", alt: "Lista demonstrativa de solicitações na AutiVis", t: "Cada pedido mantém contexto e continuidade.", cap: "A equipe acompanha status, pendências e responsáveis em uma visão única, sem perder o histórico." },
+  { id: "analysis", src: "/assets/product-screenshots/analise-ia-demo-v3.png", alt: "Análise demonstrativa estruturada por IA na AutiVis", t: "A informação chega organizada para revisão.", cap: "Documentos e pontos de atenção são estruturados para apoiar a conferência e preservar a decisão humana." },
 ];
 const tabs = [...document.querySelectorAll("[data-tab]")];
 const shotImg = document.querySelector("[data-shot-img]");

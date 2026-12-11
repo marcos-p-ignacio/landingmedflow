@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(archivo-var-latin.woff2) format("woff2");font-weight:100 900}
+:root{--navy:#011439;--blue:#0390C9;--sky:#8FCDEA;--ink:#07152F;--muted:#5b6b82;--paper:#F2F7FB;--line:#DDE5EC;--tint:#EAF7FC;--ok:#0b7a55;--okbg:#e3f4ec;--warn:#9a5a00;--warnbg:#fdf0dc}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:600px;overflow:hidden;font:13px/1.35 A,Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:204px 1fr;height:600px}
+aside{background:#fff;border-right:1px solid var(--line);padding:14px 10px}
+aside img{height:24px;margin:2px 8px 18px}
+aside h6{font-size:9.5px;letter-spacing:.06em;color:var(--muted);margin:14px 8px 6px;font-weight:700}
+aside a{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:7px;color:var(--ink);font-size:12.5px;text-decoration:none}
+aside a i{width:7px;height:7px;border-radius:2px;background:#aab6c6}
+aside a.on{background:var(--tint);font-weight:650}aside a.on i{background:var(--blue)}
+main{display:flex;flex-direction:column;min-width:0}
+header{height:48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:700;color:var(--navy);font-size:13px}
+header span{background:var(--paper);border-radius:99px;padding:6px 14px;font-size:11.5px}
+.page{padding:18px 22px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+h1{font-size:22px;letter-spacing:-.02em;color:var(--navy);line-height:1.1}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 0 var(--line)}
+.total{display:flex;align-items:baseline;gap:10px;padding:12px 18px}
+.total b{font-size:22px;color:var(--navy)}.total span{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:center}
+.stat i{width:22px;height:22px;border-radius:7px;background:var(--tint);grid-row:span 2}
+.stat span{color:var(--muted);font-size:12px}.stat b{font-size:19px;color:var(--navy);line-height:1.1}
+.chart{flex:1;padding:14px 18px;display:flex;flex-direction:column;min-height:0}
+.chart h2{font-size:14px;color:var(--navy);display:flex;justify-content:space-between}
+.chart h2 em{font-weight:400;font-style:italic;color:var(--muted);font-size:11px}
+.bars{flex:1;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:30px;padding:12px 40px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 39px,var(--line) 39px 40px)}
+.bars div{display:flex;gap:8px;align-items:end;justify-content:center;height:100%}
+.bars i{width:34px;border-radius:6px 6px 0 0;background:var(--blue)}.bars i+i{background:var(--sky)}
+.months{display:grid;grid-template-columns:repeat(4,1fr);padding:6px 40px 0;gap:30px;text-align:center;color:var(--muted);font-size:11px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.row h3{font-size:14px;color:var(--navy)}
+.row p{color:var(--muted);font-size:12px;margin-top:4px;display:flex;gap:18px}
+.chip{border-radius:99px;padding:5px 11px;font-size:11px;font-weight:700;background:var(--tint);color:var(--blue);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}
+.tools{display:flex;gap:10px}.search{flex:1;padding:10px 14px;color:var(--muted)}.filter{width:170px;padding:10px 14px;color:var(--muted)}
+.btn{background:var(--blue);color:#fff;border-radius:8px;padding:9px 14px;font-weight:700;font-size:12.5px}
+.top{display:flex;justify-content:space-between;align-items:end}
+.list{display:grid;gap:8px}
+.foot{color:var(--muted);font-style:italic;font-size:11px;text-align:right}
+.an{flex:1;padding:16px 20px 16px 22px;border-left:4px solid var(--blue);display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;align-content:start}
+.an .head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:start;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.an h2{font-size:16px;color:var(--navy)}.an h3{font-size:13.5px;color:var(--navy);margin-bottom:8px}
+.an ul{padding-left:16px;display:grid;gap:5px;font-size:12.5px}
+.box{background:var(--paper);border-radius:10px;padding:12px 14px;font-size:12.5px}
+.box p+p{margin-top:6px}
+.an .act{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+</style></head><body>
+<div class="app">
+<aside><img src="../../assets/autivis-health-logo.png" alt="">
+<h6>PRINCIPAL</h6><a data-n="Dashboard"><i></i>Dashboard</a><a data-n="Cirurgias"><i></i>Cirurgias</a><a><i></i>Cirurgias agendadas</a><a data-n="Autorizações"><i></i>Autorizações</a><a><i></i>Dashboard executivo</a>
+<h6>ASSOCIAÇÕES</h6><a><i></i>Aprovações</a><a><i></i>Cadastro de médicos</a><a><i></i>Configurações do hospital</a>
+<h6>COMUNICAÇÃO</h6><a><i></i>Mensagens</a>
+<h6>ADMINISTRAÇÃO</h6><a><i></i>Usuários</a><a><i></i>Auditoria</a>
+</aside>
+<main><header><div id="pt"></div><span>Ambiente demonstrativo</span></header><div class="page" id="page"></div></main>
+</div>
+<script>
+const screens={
+dashboard:{nav:"Dashboard",title:"Dashboard",html:`
+<div><h1>Dashboard</h1><p class="sub">Visão executiva da operação.</p></div>
+<div class="card total"><b>36</b><span>solicitações no fluxo demonstrativo</span></div>
+<div class="grid">${[["Solicitado",5],["Em análise",4],["Analisado por IA",9],["Pendência documental",2],["Em revisão",3],["Autorizado",6],["Agendado",4],["Concluído",3]].map(([l,v])=>`<div class="card stat"><i></i><span>${l}</span><b>${v}</b></div>`).join("")}</div>
+<div class="card chart"><h2>Solicitações por mês <em>Dados ilustrativos</em></h2>
+<div class="bars">${[[120,220],[175,275],[205,145],[255,190]].map(([a,b])=>`<div><i style="height:${a/3}%"></i><i style="height:${b/3}%"></i></div>`).join("")}</div>
+<div class="months"><span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span></div></div>`},
+solicitacoes:{nav:"Cirurgias",title:"Cirurgias",html:`
+<div class="top"><div><h1>Solicitações cirúrgicas</h1><p class="sub">Acompanhe cada pedido em um único fluxo.</p></div><span class="btn">+&nbsp; Nova solicitação</span></div>
+<div class="tools"><div class="card search">Buscar por paciente ou procedimento…</div><div class="card filter">Todos os status</div></div>
+<div class="list">${[["Solicitação cirúrgica demonstrativa","01","12/08/2026","Analisado por IA",""],["Revisão documental em andamento","02","12/08/2026","Em análise",""],["Documentação complementar solicitada","03","11/08/2026","Pendente","warn"],["Solicitação pronta para conferência","04","11/08/2026","Em revisão",""],["Fluxo concluído para acompanhamento","05","10/08/2026","Concluído","ok"]].map(([t,n,d,s,c])=>`<div class="card row"><div><h3>${t}</h3><p><span>Paciente demonstrativo ${n}</span><span>Criado em ${d}</span><span>Equipe AutiVis Demo</span></p></div><span class="chip ${c}">${s}</span></div>`).join("")}</div>
+<p class="foot">Conteúdo demonstrativo — sem dados pessoais</p>`},
+analise:{nav:"Autorizações",title:"Análise por IA",html:`
+<div><h1>Análise estruturada por IA</h1><p class="sub">Organização do pedido para conferência da equipe.</p></div>
+<div class="card an">
+<div class="head"><div><h2>Análise concluída</h2><p class="sub">Processamento realizado em ambiente demonstrativo</p></div><span class="chip">Apoio à decisão</span></div>
+<div><h3>Documentos identificados</h3><ul><li>Pedido médico — 2 páginas</li><li>Laudo de imagem — 3 páginas</li><li>Documento administrativo — 1 página</li><li>Páginas não classificadas — nenhuma</li></ul></div>
+<div class="box"><h3>Resumo para conferência humana</h3><p>A documentação foi organizada e os principais pontos do pedido foram estruturados para revisão da equipe responsável.</p><p>Confira os documentos originais antes de registrar qualquer decisão no fluxo.</p></div>
+<div style="grid-column:1/-1"><h3>Pontos que merecem atenção</h3><ul><li>Confirmar se todos os anexos obrigatórios foram recebidos.</li><li>Revisar a consistência entre pedido, laudo e procedimento informado.</li><li>Registrar a conferência e manter o histórico da decisão.</li></ul></div>
+<div class="act"><span class="btn">Abrir revisão humana</span><span class="foot">Conteúdo demonstrativo — sem dados pessoais</span></div>
+</div>`}};
+const s=screens[new URLSearchParams(location.search).get("s")||location.hash.slice(1)]||screens.dashboard;
+document.getElementById("pt").textContent=s.title;
+document.getElementById("page").innerHTML=s.html;
+document.querySelectorAll("aside a").forEach(a=>a.classList.toggle("on",a.dataset.n===s.nav));
+</script></body></html>
